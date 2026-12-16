@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wahy Academy — Online Quran &amp; Arabic Lessons for Muslim Children in Australia</title>
+<meta name="description" content="One-to-one online Quran and Arabic lessons designed for Muslim children growing up in Australia. Patient, qualified teachers. Book a free 30-minute trial.">
+<meta name="theme-color" content="#022d12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wahy Academy — Online Quran &amp; Arabic Lessons">
+<meta property="og:description" content="One-to-one online Quran and Arabic lessons for Muslim children growing up in Australia. Book a free 30-minute trial.">
+<link rel="icon" href="images/logo-dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Wahy Academy landing page
+   Hand-written HTML + CSS. No framework, no build step, no JavaScript.
+   Layout: flex and grid only. Type and spacing in rem with clamp().
+   ========================================================================== */
+
+/* --- tokens --------------------------------------------------------------- */
+:root {
+  --ink: #001608;
+  --green: #022d12;
+  --green-2: #103b12;
+  --green-3: #004319;
+  --lime: #cded10;
+  --paper: #f2faf5;
+  --mist: #dae5df;
+  --nav: #ced9d3;
+  --grey: #707070;
+  --grey-2: #a8a8a8;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+
+  --gutter: clamp(1.125rem, 4vw, 4rem);
+  --section-y: clamp(3.5rem, 7vw, 6rem);
+  --gap: clamp(1.25rem, 2.5vw, 2.5rem);
+
+  /* fluid type scale: 360px -> 1440px */
+  --step-0: clamp(1rem, 0.92rem + 0.35vw, 1.13rem);      /* body      16 -> 18 */
+  --step-1: clamp(1.13rem, 1.05rem + 0.35vw, 1.25rem);   /* h3        18 -> 20 */
+  --step-2: clamp(1.35rem, 1.12rem + 1vw, 1.75rem);      /* h3 large  22 -> 28 */
+  --step-3: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);         /* h2        24 -> 32 */
+  --step-4: clamp(2.35rem, 1.4rem + 4.6vw, 5rem);        /* h1        38 -> 80 */
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- base ----------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(100% - 2 * var(--gutter), 90rem); margin-inline: auto; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--lime); color: var(--ink);
+  padding: 0.75rem 1.25rem; border-radius: 0 0 var(--radius-sm) 0;
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { left: 0; }
+
+/* --- buttons -------------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: inherit; font-size: var(--step-0); font-weight: 600; letter-spacing: -0.02em;
+  line-height: 1.2; text-decoration: none; text-align: center;
+  border: 1px solid transparent; border-radius: 0.7rem;
+  padding: 1rem 2rem;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+.btn--lime { background: var(--lime); color: var(--ink); }
+.btn--lime:hover { background: #dcf83a; }
+.btn--ghost { background: transparent; color: var(--lime); border-color: rgba(205, 237, 16, 0.55); }
+.btn--ghost:hover { background: rgba(205, 237, 16, 0.1); }
+.btn--dark { background: var(--green); color: var(--lime); }
+.btn--dark:hover { background: #033a17; }
+
+/* --- header --------------------------------------------------------------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(2, 46, 18, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.site-header__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-block: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+.brand { display: block; line-height: 0; }
+.brand img { width: clamp(5rem, 7vw, 5.7rem); height: auto; }
+
+.nav ul {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: clamp(1.25rem, 2.4vw, 2.5rem);
+}
+.nav a { color: var(--nav); text-decoration: none; transition: color 0.18s ease; }
+.nav a:hover { color: #fff; }
+
+.site-header .btn { font-size: 0.95rem; padding: 0.9rem 1.5rem; }
+
+/* --- hero ----------------------------------------------------------------- */
+.hero {
+  background: var(--green);
+  color: #fff;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3.5rem, 6vw, 6rem);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.hero h1 {
+  font-size: var(--step-4);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.hero h1 .accent { color: var(--lime); }
+.hero__lead {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  max-width: 36ch;
+  color: var(--nav);
+}
+.hero__actions {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  margin-top: clamp(1.5rem, 2.5vw, 2rem);
+}
+.hero__note {
+  margin-top: 1rem;
+  max-width: 36ch;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--grey-2);
+}
+.hero__media img {
+  width: 100%;
+  aspect-ratio: 641 / 541;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+/* --- stats strip ---------------------------------------------------------- */
+.stats { padding-block: clamp(1.75rem, 3vw, 2.75rem); overflow: hidden; }
+.marquee { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.marquee__group {
+  display: flex;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-right: clamp(2.5rem, 6vw, 6rem);
+}
+.stat { display: flex; flex-direction: column; }
+.stat__num {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--green);
+}
+.stat__label {
+  font-size: clamp(1.05rem, 0.8rem + 1vw, 1.5rem);
+  color: var(--green);
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+
+/* --- problem sections ----------------------------------------------------- */
+.pain { padding-block: var(--section-y); }
+.pain__grid {
+  display: grid;
+  grid-template-columns: 1fr 0.87fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.pain h2 {
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.pain__list {
+  display: grid;
+  gap: clamp(0.85rem, 1.5vw, 1.25rem);
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+}
+.pain__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.5rem) clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--radius-md);
+  background: var(--mist);
+}
+.pain__item--lead { background: var(--green); color: var(--paper); }
+.pain__num {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--green);
+}
+.pain__item--lead .pain__num { color: var(--lime); }
+.pain__text { align-self: center; }
+.pain__item--lead .pain__text { color: var(--paper); }
+.pain__media img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 554 / 642;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+.pain--flip .pain__media { order: -1; }
+.pain--flip .pain__media img { aspect-ratio: 637 / 574; }
+
+/* --- section headings ----------------------------------------------------- */
+.section-head { text-align: center; max-width: 46rem; margin-inline: auto; }
+.section-head h2 {
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.section-head p { margin-top: 1rem; }
+.section-head .btn { margin-top: clamp(1.5rem, 3vw, 2rem); }
+
+/* --- benefits ------------------------------------------------------------- */
+.benefits { background: var(--green); color: var(--paper); padding-block: var(--section-y); }
+.benefits .section-head p { color: var(--nav); }
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.benefit {
+  background: var(--green-2);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+}
+.benefit--lime { background: var(--lime); color: var(--ink); }
+.benefit__icon {
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid rgba(205, 237, 16, 0.45);
+  border-radius: 50%;
+  color: var(--lime);
+}
+.benefit--lime .benefit__icon { border-color: rgba(2, 45, 18, 0.35); color: var(--green); }
+.benefit h3 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  color: var(--lime);
+}
+.benefit--lime h3 { color: var(--ink); }
+.benefit p { margin-top: 0.85rem; color: var(--nav); font-size: 1rem; }
+.benefit--lime p { color: #1d3a24; }
+
+/* --- teacher / qualifications -------------------------------------------- */
+.teacher { padding-block: var(--section-y); }
+.teacher .section-head p { color: var(--grey); }
+.teacher-grid {
+  display: grid;
+  grid-template-columns: 1.31fr 1fr 1fr;
+  grid-template-areas:
+    "a c c"
+    "b d e"
+    "b d f";
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin-top: clamp(2.25rem, 4vw, 3.5rem);
+}
+.tcard {
+  display: flex; flex-direction: column; gap: 1rem;
+  background: var(--mist);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 2.4vw, 2.2rem);
+}
+.tcard--dark { background: var(--green); color: var(--paper); }
+.tcard--a { grid-area: a; }
+.tcard--b { grid-area: b; }
+.tcard--c { grid-area: c; }
+.tcard--d { grid-area: d; }
+.tcard--e { grid-area: e; }
+.tcard--f { grid-area: f; }
+.tcard h3 {
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+.tcard--dark h3 { color: var(--lime); }
+.tcard p { color: var(--grey); }
+.tcard--dark p { color: var(--nav); }
+.tcard__icon {
+  display: grid; place-items: center;
+  width: 2.9rem; height: 2.9rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--green);
+}
+.tcard img { margin-top: auto; border-radius: var(--radius-md); width: 100%; }
+.tcard--b img { aspect-ratio: 464 / 233; object-fit: cover; }
+.tcard--d img { aspect-ratio: 417 / 336; object-fit: contain; }
+.tcard--f .btn { margin-top: auto; align-self: flex-start; font-size: 0.95rem; padding: 0.9rem 1.4rem; }
+
+/* --- pricing -------------------------------------------------------------- */
+.pricing { background: var(--green-3); color: var(--paper); padding-block: var(--section-y); }
+.pricing .section-head p { color: var(--nav); }
+.plans {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.75rem, 1.2vw, 1rem);
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+.plan {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  background: #fff; color: var(--ink);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 2vw, 2.4rem) clamp(1rem, 1.6vw, 1.5rem);
+}
+.plan--featured {
+  position: relative;
+  background: var(--green);
+  color: var(--paper);
+  padding-top: clamp(2.5rem, 3.4vw, 3rem);
+  margin-top: -1.25rem;
+}
+.plan__badge {
+  position: absolute; top: -1rem; left: 50%; transform: translateX(-50%);
+  background: var(--lime); color: var(--green);
+  font-size: 0.875rem; font-weight: 500;
+  padding: 0.3rem 1.1rem; border-radius: 99px; white-space: nowrap;
+}
+.plan h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.04em; line-height: 1.35; }
+.plan--featured h3 { color: var(--lime); }
+.plan__tag { font-size: 0.8rem; color: var(--grey); }
+.plan--featured .plan__tag { color: var(--nav); }
+.plan__price { display: flex; align-items: baseline; gap: 0.15rem; margin-block: 0.5rem; flex-wrap: wrap; }
+.plan__amount { font-size: clamp(2.25rem, 1.6rem + 2vw, 3.4rem); font-weight: 500; line-height: 1; }
+.plan--featured .plan__amount { color: var(--lime); }
+.plan__currency { font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem); font-weight: 500; }
+.plan__per { font-size: 0.9rem; color: var(--grey); }
+.plan--featured .plan__per { color: var(--nav); }
+.plan__meta { font-size: 0.8rem; color: var(--grey); }
+.plan--featured .plan__meta { color: var(--nav); }
+.plan__includes { margin-top: 0.75rem; padding-top: 0.85rem; border-top: 1px solid rgba(0, 22, 8, 0.12); }
+.plan--featured .plan__includes { border-top-color: rgba(205, 237, 16, 0.3); }
+.plan__includes strong { display: block; font-size: 0.875rem; margin-bottom: 0.25rem; }
+.plan--featured .plan__includes strong { color: var(--lime); }
+.plan__includes p { font-size: 0.8rem; color: var(--grey); }
+.plan--featured .plan__includes p { color: var(--nav); }
+.plan .btn { margin-top: auto; font-size: 0.875rem; padding: 0.85rem 1rem; }
+.plan__price--talk { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.9rem); font-weight: 700; letter-spacing: -0.03em; margin-block: 0.35rem; }
+
+/* --- faq ------------------------------------------------------------------ */
+.faq { padding-block: var(--section-y); }
+.faq__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+.faq h2 {
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.faq .btn { margin-top: clamp(1.5rem, 3vw, 2rem); }
+.faq__list { display: grid; gap: clamp(0.75rem, 1.4vw, 1rem); }
+.faq details {
+  background: var(--green);
+  color: var(--paper);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+}
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  cursor: pointer; list-style: none;
+  font-size: var(--step-1); font-weight: 700; letter-spacing: -0.04em;
+  color: var(--lime);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq .plus {
+  flex: none; display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem;
+  border-radius: 50%; background: var(--lime); color: var(--green);
+  transition: transform 0.2s ease;
+}
+.faq details[open] .plus { transform: rotate(45deg); }
+.faq details p { margin-top: 1rem; color: var(--nav); font-size: 1rem; }
+
+/* --- closing call to action ---------------------------------------------- */
+.closing { padding-block: var(--section-y); }
+.closing__card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: center;
+  background: var(--green);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 5vw, 5rem);
+}
+.closing h2 {
+  font-size: clamp(2rem, 1.4rem + 3.4vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.closing .btn { margin-top: clamp(1.5rem, 2.5vw, 2rem); }
+.closing__note {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--grey-2);
+  max-width: 44ch;
+}
+.closing img {
+  width: 100%;
+  aspect-ratio: 549 / 396;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* --- footer --------------------------------------------------------------- */
+.site-footer { padding-block: clamp(2rem, 4vw, 3rem); }
+.site-footer__inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.5rem;
+}
+.site-footer img { width: 7rem; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: clamp(1rem, 2vw, 2rem); }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* --- responsive ----------------------------------------------------------
+   Breakpoints sit where the layout actually breaks, not at device sizes:
+   1080 - four pricing columns stop fitting, bento grid loses its ratio
+    920 - two-column splits get too narrow for their type
+    760 - the header row can no longer hold brand, nav and button
+    560 - cards go single column
+   ------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .plans { grid-template-columns: repeat(2, 1fr); }
+  .plan--featured { margin-top: 0; padding-top: clamp(1.5rem, 2vw, 2.4rem); }
+  .plan__badge {
+    position: static; transform: none; align-self: flex-start;
+    margin-bottom: 0.25rem; order: -1;
+  }
+  .teacher-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "a c"
+      "b d"
+      "e f";
+  }
+}
+
+@media (max-width: 920px) {
+  .hero__grid,
+  .pain__grid,
+  .faq__grid,
+  .closing__card { grid-template-columns: 1fr; }
+  .pain--flip .pain__media { order: 0; }
+  .pain__media img { aspect-ratio: 16 / 10; }
+  .hero__media img { aspect-ratio: 16 / 11; }
+  .faq .btn { margin-bottom: 0.5rem; }
+}
+
+@media (max-width: 760px) {
+  .site-header__inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand cta"
+      "nav nav";
+    row-gap: 0.75rem;
+  }
+  .brand { grid-area: brand; }
+  .site-header .btn { grid-area: cta; }
+  .nav { grid-area: nav; }
+  .nav ul { justify-content: flex-start; gap: 1.25rem; font-size: 0.95rem; }
+  .teacher-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "a" "c" "b" "d" "e" "f";
+  }
+}
+
+@media (max-width: 560px) {
+  .benefit-grid { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .pain__item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .pain__num { line-height: 1; }
+  .site-footer__inner { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top" aria-label="Wahy Academy — home">
+      <img src="images/logo-light.png" alt="Wahy Academy" width="364" height="200">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--ghost" href="#trial">Try Free Now</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 id="hero-title">Help Your Child Stay Connected <span class="accent">to the Quran &amp; Their Heritage</span></h1>
+        <p class="hero__lead">One-to-one online Quran and Arabic lessons designed for Muslim children growing up in Australia. Patient, qualified teachers</p>
+        <div class="hero__actions">
+          <a class="btn btn--lime" href="#trial">Book Your FREE 30-Minute Trial</a>
+          <a class="btn btn--ghost" href="#benefits">See How your child learn</a>
+        </div>
+        <p class="hero__note">No commitment. Just a chance to meet the teacher and find the right learning approach for your child</p>
+      </div>
+      <div class="hero__media">
+        <img src="images/hero-boy.jpg" alt="A young boy in a white thobe and kufi reading the Quran inside a mosque" width="1024" height="1024" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <!-- stats strip -->
+  <section class="stats" aria-label="Wahy Academy at a glance">
+    <div class="marquee">
+      <div class="marquee__group">
+        <div class="stat"><span class="stat__num">+15</span><span class="stat__label">years of experience</span></div>
+        <div class="stat"><span class="stat__num">1 on 1</span><span class="stat__label">Live Classes</span></div>
+        <div class="stat"><span class="stat__num">Qualified</span><span class="stat__label">Azhar qualification</span></div>
+      </div>
+      <div class="marquee__group" aria-hidden="true">
+        <div class="stat"><span class="stat__num">+15</span><span class="stat__label">years of experience</span></div>
+        <div class="stat"><span class="stat__num">1 on 1</span><span class="stat__label">Live Classes</span></div>
+        <div class="stat"><span class="stat__num">Qualified</span><span class="stat__label">Azhar qualification</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- problem 1 -->
+  <section class="pain" aria-labelledby="pain-1-title">
+    <div class="wrap pain__grid">
+      <div class="pain__copy">
+        <h2 id="pain-1-title">You Find a Quran Academy. You Enroll Your Child. Everything Seems Fine... Until the First Few Lessons</h2>
+        <ol class="pain__list">
+          <li class="pain__item pain__item--lead">
+            <span class="pain__num" aria-hidden="true">1</span>
+            <p class="pain__text">Your child feels uncomfortable because the Sheikh&rsquo;s style doesn't fit their personality, causing them to slowly lose interest in the lessons</p>
+          </li>
+          <li class="pain__item">
+            <span class="pain__num" aria-hidden="true">2</span>
+            <p class="pain__text">This leaves you wondering whether the Sheikh truly has the right knowledge and experience to teach your child properly</p>
+          </li>
+          <li class="pain__item">
+            <span class="pain__num" aria-hidden="true">3</span>
+            <p class="pain__text">Knowing the Quran is one thing knowing how to explain it, correct mistakes, and guide children with patience is something else entirely</p>
+          </li>
+        </ol>
+      </div>
+      <div class="pain__media">
+        <img src="images/boy-struggle.jpg" alt="A boy sitting with a Quran on a wooden stand, resting his head on his hand" width="1024" height="1024" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- problem 2 -->
+  <section class="pain pain--flip" aria-labelledby="pain-2-title">
+    <div class="wrap pain__grid">
+      <div class="pain__copy">
+        <h2 id="pain-2-title">You Wanted Your Child to Learn Quran. But What If the Experience Turns Into a Struggle?</h2>
+        <ol class="pain__list">
+          <li class="pain__item pain__item--lead">
+            <span class="pain__num" aria-hidden="true">1</span>
+            <p class="pain__text">Your child fears making mistakes because the Sheikh lacks the right approach turning Quran and Arabic into something they dread</p>
+          </li>
+          <li class="pain__item">
+            <span class="pain__num" aria-hidden="true">2</span>
+            <p class="pain__text">Without clear explanations or solid foundations, they lose focus and memorization becomes a chore until they refuse lessons altogether</p>
+          </li>
+          <li class="pain__item">
+            <span class="pain__num" aria-hidden="true">3</span>
+            <p class="pain__text">Worst of all, you&rsquo;ve already paid for a full package left paying for sessions they won&rsquo;t attend while wondering whether to push or restart</p>
+          </li>
+        </ol>
+      </div>
+      <div class="pain__media">
+        <img src="images/boy-dua.jpg" alt="A boy with his hands over his face, sitting in front of an open Quran" width="889" height="1024" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- benefits -->
+  <section class="benefits" id="benefits" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="benefits-title">A Better Way for Your Child to Learn Quran &amp; Arabic</h2>
+        <p>Your child shouldn't have to fit into the teacher's way of teaching. The learning experience should adapt to your child's personality, level, and needs</p>
+        <a class="btn btn--lime" href="#trial">Book Your FREE 30-Minute Trial</a>
+      </div>
+
+      <div class="benefit-grid">
+        <article class="benefit benefit--lime">
+          <span class="benefit__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          </span>
+          <h3>See If Your Child Connects With the Sheikh</h3>
+          <p>Before committing, your child gets a free 30-minute trial to meet the Sheikh, experience his teaching style, and see if they feel comfortable learning with him.</p>
+        </article>
+
+        <article class="benefit">
+          <span class="benefit__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
+          </span>
+          <h3>Give Your Child the Sheikh's Full Attention</h3>
+          <p>With 1-on-1 learning, the Sheikh can focus entirely on your child, noticing their mistakes, understanding their pace, and giving them the attention they need.</p>
+        </article>
+
+        <article class="benefit">
+          <span class="benefit__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg>
+          </span>
+          <h3>Know Where Your Child Stands</h3>
+          <p>You'll have a clear understanding of your child's level, what they've learned, what they need to improve, and how they're progressing over time</p>
+        </article>
+
+        <article class="benefit">
+          <span class="benefit__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg>
+          </span>
+          <h3>Learn With Someone Who Understands Children</h3>
+          <p>With 15+ years of experience teaching children, the Sheikh has worked with different personalities and learning levels, helping him understand your child's needs and remain patient when they struggle</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- teacher qualifications -->
+  <section class="teacher" aria-labelledby="teacher-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="teacher-title">Learn From a Teacher Who Is Qualified to Teach</h2>
+        <p>Your child deserves more than someone who can simply recite the Quran. They deserve a teacher with both strong Quranic knowledge and the ability to teach children properly</p>
+      </div>
+
+      <div class="teacher-grid">
+        <article class="tcard tcard--dark tcard--a">
+          <span class="tcard__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+          </span>
+          <h3>15+ Years of Teaching Experience</h3>
+          <p>Years of experience teaching children with different personalities and learning levels, helping the Sheikh know how to explain, correct mistakes, and remain patient with each child</p>
+        </article>
+
+        <article class="tcard tcard--b">
+          <h3>Training in Child Education</h3>
+          <p>Educational training that helps the Sheikh understand children's needs and deal with different situations during the learning process</p>
+          <img src="images/sheikh-class.jpg" alt="A sheikh reading from the Quran with a group of children gathered around him" width="1100" height="550" loading="lazy">
+        </article>
+
+        <article class="tcard tcard--c">
+          <span class="tcard__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h6.5A3.5 3.5 0 0 1 12 8v12a2.6 2.6 0 0 0-2.6-2.6H2z"/><path d="M22 4.5h-6.5A3.5 3.5 0 0 0 12 8v12a2.6 2.6 0 0 1 2.6-2.6H22z"/></svg>
+          </span>
+          <h3>Qira&rsquo;at Certification from an Al-Azhar Institute</h3>
+          <p>Specialized academic study in Qira&rsquo;at, supporting the Sheikh's knowledge and qualification in Quranic recitation.</p>
+        </article>
+
+        <article class="tcard tcard--d">
+          <span class="tcard__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="M5.6 5.6l2.1 2.1"/><path d="M16.3 16.3l2.1 2.1"/><path d="M18.4 5.6l-2.1 2.1"/><path d="M7.7 16.3l-2.1 2.1"/></svg>
+          </span>
+          <h3>Tajweed Certification from Al-Azhar</h3>
+          <p>Formal study of Tajweed to help ensure your child learns correct pronunciation and recitation from the beginning.</p>
+          <img src="images/quran-tilt.png" alt="Close-up of an open Quran held in two hands" width="900" height="860" loading="lazy">
+        </article>
+
+        <article class="tcard tcard--dark tcard--e">
+          <span class="tcard__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 16.5V21"/><circle cx="12" cy="9.5" r="2.6"/></svg>
+          </span>
+          <h3>Teacher Preparation Training</h3>
+          <p>Training in teaching methods that helps turn Quranic knowledge into clear, structured lessons your child can understand</p>
+        </article>
+
+        <article class="tcard tcard--f">
+          <h3>Help Your Child Stay Connect to the Quran</h3>
+          <a class="btn btn--lime" href="#trial">Book Your FREE 30-Minute Trial</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pricing-title">A Better Way for Your Child to Learn Quran &amp; Arabic</h2>
+        <p>Your child shouldn't have to fit into the teacher's way of teaching. The learning experience should adapt to your child's personality, level, and needs</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Starter plan</h3>
+          <p class="plan__tag">Build a steady Quran learning routine</p>
+          <p class="plan__price"><span class="plan__amount">45</span><span class="plan__currency">USD</span><span class="plan__per">/month</span></p>
+          <p class="plan__meta">8 lessons per month &middot; 30 min each</p>
+          <div class="plan__includes">
+            <strong>Included in every plan</strong>
+            <p>Noor-El bayan method, one-to-one attention, and parent progress updates</p>
+          </div>
+          <a class="btn btn--dark" href="#trial">Choose The Plan</a>
+        </article>
+
+        <article class="plan plan--featured">
+          <span class="plan__badge">Most Popular</span>
+          <h3>Growth Plan</h3>
+          <p class="plan__tag">More weekly practice to build consistency</p>
+          <p class="plan__price"><span class="plan__amount">55</span><span class="plan__currency">USD</span><span class="plan__per">/month</span></p>
+          <p class="plan__meta">12 lessons per month &middot; 30 min each</p>
+          <div class="plan__includes">
+            <strong>Included in every plan</strong>
+            <p>Noor-El bayan method, one-to-one attention, and parent progress updates</p>
+          </div>
+          <a class="btn btn--lime" href="#trial">Choose Your Plan</a>
+        </article>
+
+        <article class="plan">
+          <h3>Intensive plan</h3>
+          <p class="plan__tag">Build a steady Quran learning routine</p>
+          <p class="plan__price"><span class="plan__amount">85</span><span class="plan__currency">USD</span><span class="plan__per">/month</span></p>
+          <p class="plan__meta">20 lessons per month &middot; 30 min each</p>
+          <div class="plan__includes">
+            <strong>Included in every plan</strong>
+            <p>Noor-El bayan method, one-to-one attention, and parent progress updates</p>
+          </div>
+          <a class="btn btn--dark" href="#trial">Choose The Plan</a>
+        </article>
+
+        <article class="plan">
+          <h3>Family plan</h3>
+          <p class="plan__tag">A flexible arrangement designed around your children</p>
+          <p class="plan__price--talk">Let&rsquo;s talk</p>
+          <p class="plan__meta">Customized sibling schedule</p>
+          <div class="plan__includes">
+            <strong>Made for your family</strong>
+            <p>Discuss each child's level, lesson schedule, and a suitable family price directly with us</p>
+          </div>
+          <a class="btn btn--dark" href="#trial">Choose The Plan</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="faq" id="faqs" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div>
+        <h2 id="faq-title">Your Questions Answered, Real Member Stories, and Your Turn to Join</h2>
+        <a class="btn btn--lime" href="#trial">Ask your question</a>
+      </div>
+
+      <div class="faq__list">
+        <details>
+          <summary>1. Is the program suitable for children growing up in Australia?
+            <span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </summary>
+          <p>Answer copy to come.</p>
+        </details>
+        <details>
+          <summary>2. What if my child doesn't speak or read Arabic?
+            <span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </summary>
+          <p>Answer copy to come.</p>
+        </details>
+        <details>
+          <summary>3. How do I know if my child is making progress?
+            <span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </summary>
+          <p>Answer copy to come.</p>
+        </details>
+        <details>
+          <summary>4. How do you keep children engaged during online Quran lessons?
+            <span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </summary>
+          <p>Answer copy to come.</p>
+        </details>
+        <details>
+          <summary>5. Can we choose lesson times that fit around school and family activities?
+            <span class="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>
+          </summary>
+          <p>Answer copy to come.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- closing call to action -->
+  <section class="closing" id="trial" aria-labelledby="closing-title">
+    <div class="wrap">
+      <div class="closing__card">
+        <div>
+          <h2 id="closing-title">Help Your Child Stay Connected to the Quran</h2>
+          <a class="btn btn--lime" href="#trial">Book Your FREE 30-Minute Trial</a>
+          <p class="closing__note">No commitment. Just a chance to meet the teacher and find the right learning approach for your child</p>
+        </div>
+        <img src="images/sheikh-boy.jpg" alt="A sheikh sitting beside a young boy, both looking at each other inside a mosque" width="1024" height="739" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <a class="brand" href="#top" aria-label="Wahy Academy — home">
+      <img src="images/logo-dark.png" alt="Wahy Academy" width="444" height="252">
+    </a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
